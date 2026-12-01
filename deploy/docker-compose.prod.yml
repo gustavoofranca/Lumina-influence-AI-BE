@@ -27,6 +27,8 @@ services:
     volumes:
       - caddy_data:/data
       - caddy_config:/config
+      # Sites extras (ver o fim do Caddyfile).
+      - /opt/sites-extras:/srv-extras:ro
     depends_on:
       - api
     restart: unless-stopped
