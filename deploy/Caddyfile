@@ -41,3 +41,8 @@ api.{$DOMINIO} {
 	}
 	header -Server
 }
+
+# Sites extras: outros projetos pessoais na mesma VPS. Cada um traz o próprio
+# bloco em /opt/sites-extras/caddy/*.caddy no host (montado só leitura). Sem
+# nenhum arquivo lá, o import não faz nada.
+import /srv-extras/caddy/*.caddy
