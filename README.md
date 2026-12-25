@@ -2,6 +2,8 @@
 
 API REST em **Python + Flask** que serve o front-end do SaaS de auditoria de performance de influenciadores digitais. Persistência em **PostgreSQL**, autenticação por **e-mail e senha ou OAuth 2.0 (Google/Microsoft)**, com **JWT**, análise de IA via **Google Gemini** (texto e multimodal), integração com **APIs sociais** (Instagram/TikTok/YouTube) e geração de **relatórios PDF**.
 
+**No ar:** [lumina.gustavofranca.tech](https://lumina.gustavofranca.tech) · **Front-end:** [Lumina-influence-AI-FE](https://github.com/gustavoofranca/Lumina-influence-AI-FE)
+
 > TCC de Engenharia de Software. O contexto completo — modelo de domínio, padrões e plano de
 > etapas B0→B12 — vive no documento do trabalho, fora deste repositório. As decisões de
 > arquitetura estão em [`docs/adr/`](docs/adr/), os diagramas em
@@ -25,7 +27,7 @@ API REST em **Python + Flask** que serve o front-end do SaaS de auditoria de per
 | Jobs | APScheduler (in-process, jobstore SQLAlchemy) |
 | Cripto | `cryptography` (Fernet) — tokens sociais em repouso |
 | PDF | xhtml2pdf (HTML→PDF puro Python) |
-| Testes | pytest + pytest-cov (441 testes, 95% de cobertura) |
+| Testes | pytest + pytest-cov (mais de 900 testes, cobertura acima de 95%) |
 | Docs | OpenAPI 3.1 + Swagger UI |
 
 ---
@@ -154,7 +156,7 @@ src/
   config.py           # Dev/Test/Staging/Prod
   extensions.py       # db, migrate, cors, scheduler
   api/                # blueprints REST (1 por recurso)
-  models/             # SQLAlchemy 2.x (14 tabelas)
+  models/             # SQLAlchemy 2.x (16 tabelas)
   schemas/            # Pydantic DTOs (In/Out)
   services/           # lógica de negócio (auth, metric, dashboard, ai_analysis, report, integration)
   integrations/       # adaptadores externos (gemini, instagram, tiktok, youtube, media, oauth)
@@ -162,7 +164,7 @@ src/
   utils/              # crypto, pagination, authz, rate_limit, pdf_generator, errors
   seed/               # fixtures JSON + seed_data.py
 migrations/           # Alembic
-tests/                # pytest (441 testes)
+tests/                # pytest
 docs/adr/             # Architecture Decision Records
 docs/arquitetura/     # diagramas (camadas, análise de IA, dados, autenticação)
 docs/security/        # relatórios de análise estática e de IDOR
